@@ -1,0 +1,36 @@
+# workflow 的名字，显示在 Actions 列表中
+name: My First CI Demo
+
+# 触发条件：当有人 push 代码到 main 分支时触发
+on:
+  push:
+    branches: [ "main" ]
+
+# 定义任务
+jobs:
+  # 任务ID：build-and-test
+  build-and-test:
+    # 告诉 GitHub：给我一台最新的 Ubuntu 虚拟机跑这个任务
+    runs-on: ubuntu-latest
+
+    # 具体的步骤清单
+    steps:
+      # 步骤1：把仓库里的代码下载到这台虚拟机上
+      # uses 意思是使用别人写好的插件，这个是官方的检出代码插件
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 步骤2：仅仅是打印一行字，证明脚本跑起来了
+      - name: Say Hello
+        run: echo "Hello, TA! The workflow is running."
+
+      # 步骤3：模拟测试（这里我们可以假装测试一下）
+      - name: Run a mock test
+        run: |
+          echo "Testing..."
+          sleep 2  # 假装在忙
+          echo "Test Passed!"
+
+      # 步骤4：查看当前目录有什么文件
+      - name: List files
+        run: ls -la
